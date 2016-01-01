@@ -79,7 +79,7 @@ config/initializers/devise.rb
 config/ldap.yml
 ---------------
   
-  These values are used to connect your app to the ldap server (They are used with you config.ldap_use_admin_to_bind = true in your config/initializers/devise.rb file set.)
+  These values are used to connect your app to the ldap server (They are used when you enable them by setting  config.ldap_use_admin_to_bind = true in your config/initializers/devise.rb file set.)
 
     host: your.host.fqdn
     port: 389 (636 if you want TLS/SSL enabled)
