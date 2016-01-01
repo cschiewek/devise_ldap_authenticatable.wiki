@@ -81,14 +81,15 @@ config/ldap.yml
   
   These values are used to connect your app to the ldap server (They are used with you config.ldap_use_admin_to_bind = true in your config/initializers/devise.rb file set.)
 
-  host: your.host.fqdn
-  port: 389 (636 if you want TLS enabled)
-  admin_user: "cn=Joe User,ou=people,dc=corp,dc=intuit,dc=net"
-  admin_password: "Joe-Users-Secret-Password"
-  ssl: false (true if you want TLS enabled)
+    host: your.host.fqdn
+    port: 389 (636 if you want TLS enabled)
+    admin_user: "cn=Joe User,ou=people,dc=corp,dc=your-domain,dc=tld"
+    admin_password: "Joe-Users-Secret-Password"
+    ssl: false (true if you want TLS enabled)
 
   If your enterprise ldap servers don't allow un-authenticated queries then you need to have ldap_use_admin_to_bind set to true. (You can test to see if you can connect anonymously with an ldap client like JXplorer or Apache Directory Studio. If an anonymous connection fails you will need to use ldap_use_admin_to_bind = true).
 
   These values are used when you're app is running a query for a specific user's authentication information.
-  attribute: sAMAccountName
-  base: "ou=people,dc=corp,dc=intuit,dc=net"
+
+    attribute: sAMAccountName
+    base: "ou=people,dc=corp,dc=your-domain,dc=tld"
