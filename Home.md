@@ -83,8 +83,8 @@ config/ldap.yml
 
     host: your.host.fqdn
     port: 389 (636 if you want TLS/SSL enabled)
-    admin_user: "cn=Joe User,ou=people,dc=corp,dc=your-domain,dc=tld"
-    admin_password: "Joe-Users-Secret-Password"
+    admin_user: "cn=Joe User,ou=people,dc=your-domain,dc=tld"
+    admin_password: "Joe-Users-Secret-Password" # Best to get this from a ENV variable.
     ssl: false (true if you want TLS/SSL enabled)
 
   If your enterprise ldap servers don't allow un-authenticated queries then you need to have ldap_use_admin_to_bind set to true. (You can test to see if you can connect anonymously with an ldap client like JXplorer or Apache Directory Studio. If an anonymous connection fails you will need to use ldap_use_admin_to_bind = true).
@@ -92,4 +92,4 @@ config/ldap.yml
   These values are used when you're app is running a query for a specific user's authentication information.
 
     attribute: sAMAccountName
-    base: "ou=people,dc=corp,dc=your-domain,dc=tld"
+    base: "ou=people,dc=your-domain,dc=tld"
