@@ -27,8 +27,12 @@ app/controllers/application_controller.rb
     protected
 
     def configure_permitted_parameters
+      # devise 4.3 .for method replaced by .permit
+      # devise_parameter_sanitizer.permit(:sign_in, keys: [:username])
       devise_parameter_sanitizer.for(:sign_in) << :username
     end
+
+
 
 app/models/user.rb
 ------------------
