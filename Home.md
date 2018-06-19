@@ -61,11 +61,13 @@ app/models/user.rb
       end
 
       # hack for remember_token
-      def authenticatable_token
+      def authenticatable_salt
         Digest::SHA1.hexdigest(email)[0,29]
       end
     end
 ```
+
+(If you run Rails < 5, `authenticatable_salt` may be named `authenticatable_token`.)
 
 app/views/devise/sessions/new.html.slim
 ---------------------------------------
