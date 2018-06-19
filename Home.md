@@ -4,8 +4,10 @@ Example
 Gemfile
 -------
 
-    gem "devise"
-    gem "devise_ldap_authenticatable"
+```ruby
+gem "devise"
+gem "devise_ldap_authenticatable"
+```
 
 run
 ---
@@ -21,6 +23,7 @@ run
 app/controllers/application_controller.rb
 -----------------------------------------
 
+```ruby
     before_action :authenticate_user!
     before_action :configure_permitted_parameters, if: :devise_controller?
 
@@ -31,12 +34,13 @@ app/controllers/application_controller.rb
       # devise_parameter_sanitizer.permit(:sign_in, keys: [:username])
       devise_parameter_sanitizer.for(:sign_in) << :username
     end
-
+```
 
 
 app/models/user.rb
 ------------------
 
+```ruby
     class User < ActiveRecord::Base
       # Include default devise modules. Others available are:
       # :confirmable, :lockable, :timeoutable and :omniauthable
@@ -61,15 +65,19 @@ app/models/user.rb
         Digest::SHA1.hexdigest(email)[0,29]
       end
     end
+```
 
 app/views/devise/sessions/new.html.slim
 ---------------------------------------
 
+```slim
     change :email to :username
+```
 
 config/initializers/devise.rb
 -----------------------------
 
+```ruby
     Devise.setup do |config|
       # ==> LDAP Configuration 
       config.ldap_logger = true
@@ -79,21 +87,27 @@ config/initializers/devise.rb
 
       config.authentication_keys = [ :username ]
       config.password_length = 0..128 # if your ldap has a weak password police
+    end
+```
 
 config/ldap.yml
 ---------------
   
-  These values are used to connect your app to the ldap server (They are used when you enable them by setting  config.ldap_use_admin_to_bind = true in your config/initializers/devise.rb file set.)
+These values are used to connect your app to the ldap server. (They are used when you enable them by setting  `config.ldap_use_admin_to_bind = true` in your `config/initializers/devise.rb` file set.)
 
+```yaml
     host: your.host.fqdn
-    port: 389 (636 if you want TLS/SSL enabled)
+    port: 389 # (636 if you want TLS/SSL enabled)
     admin_user: "cn=Joe User,ou=people,dc=your-domain,dc=tld"
     admin_password: "Joe-Users-Secret-Password" # Best to get this from a ENV variable.
-    ssl: false (true if you want TLS/SSL enabled)
+    ssl: false # (true if you want TLS/SSL enabled)
+```
 
-  If your enterprise ldap servers don't allow un-authenticated queries then you need to have ldap_use_admin_to_bind set to true. (You can test to see if you can connect anonymously with an ldap client like JXplorer or Apache Directory Studio. If an anonymous connection fails you will need to use ldap_use_admin_to_bind = true).
+If your enterprise LDAP servers don't allow unauthenticated queries then you need to have `ldap_use_admin_to_bind` set to `true`. (You can test to see if you can connect anonymously with an LDAP client like JXplorer or Apache Directory Studio. If an anonymous connection fails you will need to use `ldap_use_admin_to_bind = true`).
 
-  These values are used when you're app is running a query for a specific user's authentication information.
+These values are used when your app is running a query for a specific user's authentication information.
 
+```yaml
     attribute: sAMAccountName
     base: "ou=people,dc=your-domain,dc=tld"
+```
